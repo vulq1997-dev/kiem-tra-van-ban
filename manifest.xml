@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Thay toàn bộ "https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban" bằng địa chỉ nơi đặt thư mục add-in (HTTPS). -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>49afa718-4078-4249-a3f7-14eb41d46b1b</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Phong Tham muu CATP Hue</ProviderName>
+  <DefaultLocale>vi-VN</DefaultLocale>
+  <DisplayName DefaultValue="Kiểm tra chính tả &amp; thể thức VB"/>
+  <Description DefaultValue="Kiểm tra chính tả tiếng Việt và thể thức văn bản theo Nghị định 30/2020/NĐ-CP và Hướng dẫn 05-HD/VPTW; sửa trực tiếp trong Word."/>
+  <IconUrl DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/HUONG-DAN.html"/>
+  <AppDomains>
+    <AppDomain>https://TEN-TAI-KHOAN.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Desc"/>
+            <LearnMoreUrl resid="Help.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="KTVB.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="KTVB.Open">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>KTVB.Pane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/taskpane.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/commands.html"/>
+        <bt:Url id="Help.Url" DefaultValue="https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban/HUONG-DAN.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Văn bản"/>
+        <bt:String id="Button.Label" DefaultValue="Kiểm tra VB"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Kiểm tra chính tả &amp; thể thức đã sẵn sàng"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Tip" DefaultValue="Kiểm tra chính tả tiếng Việt và thể thức văn bản (NĐ 30/2020/NĐ-CP, HD 05-HD/VPTW), sửa ngay trong văn bản."/>
+        <bt:String id="GetStarted.Desc" DefaultValue="Bấm Trang đầu › Kiểm tra VB để mở khung kiểm tra."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

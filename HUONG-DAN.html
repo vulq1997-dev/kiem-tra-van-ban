@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hướng dẫn add-in Kiểm tra VB</title><style>body{font:16px/1.6 "Segoe UI",system-ui,sans-serif;max-width:900px;margin:30px auto;padding:0 18px;color:#1f1d1a}h1{font-size:24px}h2{font-size:19px;margin-top:28px;border-bottom:1px solid #e4dfd4}code{background:#f3efe6;padding:1px 5px;border-radius:4px}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #ddd6c8;padding:5px 7px;vertical-align:top}th{background:#f3efe6}</style></head><body><h1>Add-in Word: Kiểm tra chính tả &amp; thể thức văn bản</h1>
+<p>Add-in này chạy ngay trong Word: kiểm tra chính tả tiếng Việt và thể thức văn bản theo <strong>Nghị định 30/2020/NĐ-CP</strong> (văn bản hành chính) và <strong>Hướng dẫn 05-HD/VPTW ngày 27/5/2026</strong> (văn bản của Đảng), rồi sửa thẳng vào văn bản đang mở. Bộ máy kiểm tra giữ nguyên của công cụ &quot;Kiểm tra chính tả tiếng Việt (ngoại tuyến)&quot;. Nội dung văn bản được xử lý ngay trên máy, không gửi đi đâu.</p>
+<h2>1. Đặt add-in lên mạng (làm một lần)</h2>
+<p>Word chỉ nạp add-in từ một địa chỉ <strong>https://</strong>. Cách đơn giản nhất là dùng GitHub Pages (miễn phí):</p>
+<ol>
+<li>Tạo tài khoản tại github.com (ví dụ tên tài khoản <code>catphue-pv01</code>).</li>
+<li>Bấm <strong>New repository</strong>, đặt tên <code>kiem-tra-van-ban</code>, chọn <strong>Public</strong>, bấm <strong>Create repository</strong>.</li>
+<li>Bấm <strong>uploading an existing file</strong>, kéo toàn bộ các tệp và thư mục trong gói này vào (<code>taskpane.html</code>, <code>taskpane.js</code>, <code>taskpane.css</code>, <code>commands.html</code>, thư mục <code>lib</code>, thư mục <code>assets</code>, <code>HUONG-DAN.html</code>), bấm <strong>Commit changes</strong>.</li>
+<li>Vào <strong>Settings › Pages</strong>, mục <em>Branch</em> chọn <code>main</code> / <code>(root)</code>, bấm <strong>Save</strong>. Đợi 1–2 phút.</li>
+<li>Mở thử <code>https://catphue-pv01.github.io/kiem-tra-van-ban/taskpane.html</code>. Nếu thấy dòng &quot;Công cụ này chạy bên trong Microsoft Word&quot; là được.</li>
+</ol>
+<p>Nếu đơn vị có máy chủ web nội bộ chạy HTTPS thì chép cả thư mục lên đó, không cần GitHub.</p>
+<h2>2. Sửa tệp manifest.xml</h2>
+<p>Mở <code>manifest.xml</code> bằng Notepad › <strong>Edit › Replace</strong>:</p>
+<ul>
+<li>Find what: <code>https://TEN-TAI-KHOAN.github.io/kiem-tra-van-ban</code></li>
+<li>Replace with: địa chỉ thật, ví dụ <code>https://catphue-pv01.github.io/kiem-tra-van-ban</code></li>
+<li>Bấm <strong>Replace All</strong>, rồi sửa tiếp <code>https://TEN-TAI-KHOAN.github.io</code> (dòng AppDomain) thành <code>https://catphue-pv01.github.io</code>. Lưu lại.</li>
+</ul>
+<h2>3. Cài vào Word</h2>
+<p><strong>Word trên máy tính (Windows):</strong></p>
+<ol>
+<li>Tạo thư mục <code>C:\AddinWord</code>, chép <code>manifest.xml</code> vào đó.</li>
+<li>Chuột phải thư mục › <strong>Properties › Sharing › Share…</strong> › <strong>Share</strong>. Ghi lại đường dẫn mạng, ví dụ <code>\\MAY-PV01\AddinWord</code>.</li>
+<li>Mở Word › <strong>File › Options › Trust Center › Trust Center Settings › Trusted Add-in Catalogs</strong>.</li>
+<li>Ô <em>Catalog Url</em> dán <code>\\MAY-PV01\AddinWord</code> › <strong>Add catalog</strong> › tích <strong>Show in Menu</strong> › <strong>OK</strong>. Đóng hẳn Word rồi mở lại.</li>
+<li><strong>Insert › My Add-ins (Phần bổ trợ của tôi) › SHARED FOLDER</strong> › chọn <strong>Kiểm tra chính tả &amp; thể thức VB</strong> › <strong>Add</strong>.</li>
+</ol>
+<p>Từ đó tab <strong>Home (Trang đầu)</strong> có nút <strong>Kiểm tra VB</strong>.</p>
+<p><strong>Word trên web (Microsoft 365):</strong> Insert › Add-ins › <strong>Upload My Add-in</strong> › chọn <code>manifest.xml</code>.</p>
+<h2>4. Cách dùng</h2>
+<ul>
+<li>Bấm <strong>Kiểm tra VB</strong>: khung bên phải tự kiểm tra văn bản đang mở. Sau khi tự sửa trong văn bản, bấm <strong>Kiểm tra</strong> để kiểm tra lại.</li>
+<li>Bấm vào một lỗi: Word bôi chọn đúng chỗ đó trong văn bản. Bấm ô gợi ý màu xanh để sửa.</li>
+<li><strong>Sửa tất cả</strong>: sửa mọi lỗi chữ theo gợi ý đầu tiên. Nên đọc lại các chỗ còn lại.</li>
+<li><strong>Bôi vàng</strong>: tô vàng các lỗi còn lại ngay trong văn bản để rà bằng mắt.</li>
+<li>Khung <strong>Thể thức</strong>: lề trang, phông, cỡ chữ, căn lề, thụt đầu dòng, giãn dòng, số ký hiệu, ngày tháng, nơi nhận, quyền hạn ký… Nút <strong>Sửa tự động</strong> sửa ngay; <strong>Xem</strong> chọn đoạn bị lỗi.</li>
+<li>⚙: chọn loại thể thức (tự nhận biết / NĐ 30 / HD 05), kiểu đặt dấu (hòa/hoà), bật tắt từng nhóm kiểm tra.</li>
+<li>Muốn hoàn tác: <strong>Ctrl+Z</strong> trong Word.</li>
+</ul>
+<h2>Phần chính tả</h2>
+<ul>
+<li><strong>Âm tiết sai cấu tạo:</strong> &quot;hoc&quot;, &quot;truờng&quot;, &quot;khôg&quot;, sai c/k, g/gh, ng/ngh, vần không có, hai dấu thanh. Gõ Telex/VNI chưa chuyển dấu (&quot;tieengs&quot;, &quot;vie65t&quot;). Đặt dấu sai vị trí (chọn kiểu hòa hoặc hoà trong ⚙).</li>
+<li><strong>Từ hay nhầm:</strong> gần 550 cặp, tập trung vào văn bản hành chính, Đảng, công an. Ví dụ: sử lý → xử lý, quán chiệt → quán triệt, cập nhập → cập nhật, sai xót → sai sót, đề nghĩ → đề nghị, kiễm tra → kiểm tra, trấn chỉnh → chấn chỉnh, cũng cố → củng cố (trừ &quot;cũng cố gắng&quot;). Các nhóm lỗi: s/x, ch/tr, d/gi/r, l/n, hỏi/ngã.</li>
+<li><strong>Kiểm tra theo cả câu:</strong> từ điển khoảng 4.000 từ ghép, có thêm các nhóm hành chính, Đảng, công an, pháp luật. Bắt chữ đúng chính tả nhưng sai nghĩa trong câu.</li>
+<li><strong>Viết hoa (Phụ lục II NĐ 30):</strong><ul>
+<li>tên cơ quan, tổ chức, tên luật (Đảng Cộng sản Việt Nam, Ban Chấp hành Trung ương, Bộ Công an, Công an thành phố Huế, Luật Cư trú…);</li>
+<li>địa danh (Huế, Kim Trà, Thuận Hóa…);</li>
+<li>&quot;phường, xã, thành phố, tỉnh&quot; đứng trước tên riêng viết thường (trừ Thành phố Hồ Chí Minh);</li>
+<li>chức vụ đi kèm tên cơ quan (Giám đốc Công an thành phố, Phó Trưởng phòng);</li>
+<li>tên loại văn bản có số (Kế hoạch số 103-KH/ĐUCA);</li>
+<li>&quot;Đảng&quot;, &quot;Nhà nước&quot;, &quot;Trung ương&quot;;</li>
+<li>danh từ chung bị viết hoa giữa câu (Cán bộ, Chiến sĩ…).</li>
+</ul>
+</li>
+<li><strong>Dấu câu, dấu cách, viết hoa đầu câu, lặp từ, chú thích cuối trang.</strong></li>
+</ul>
+<p>Chữ nào đúng mà add-in báo nhầm (tên người, từ địa phương, thuật ngữ): bấm <strong>Bỏ qua</strong> hoặc <strong>Thêm vào từ điển</strong>.</p>
+<h2>Các luật thể thức add-in kiểm tra</h2>
+<p>Add-in tự nhận biết loại văn bản: có &quot;ĐẢNG CỘNG SẢN VIỆT NAM&quot; là văn bản Đảng, có Quốc hiệu là văn bản hành chính.</p>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Văn bản hành chính (NĐ 30/2020)</th>
+<th>Văn bản Đảng (HD 05-HD/VPTW, QĐ 399-QĐ/TW)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Khổ giấy, phông, bảng mã</td>
+<td>A4; Times New Roman; Unicode TCVN 6909:2001 (báo phông .VnTime/VNI, chữ Unicode tổ hợp)</td>
+<td>như bên trái</td>
+</tr>
+<tr>
+<td>Lề trang</td>
+<td>trên, dưới 20–25; trái 30–35; phải 15–20 mm</td>
+<td>trên 20, dưới 20, trái 30, phải 15 mm</td>
+</tr>
+<tr>
+<td>Số trang</td>
+<td>giữa lề trên, không hiện ở trang đầu</td>
+<td>giữa, cách mép trên 10 mm, không hiện ở trang đầu</td>
+</tr>
+<tr>
+<td>Tên cơ quan</td>
+<td>in hoa 12–13; cơ quan ban hành đậm, có đường kẻ dài 1/3–1/2 dòng chữ</td>
+<td>in hoa 14; cơ quan ban hành đậm; dưới là dấu <code>*</code></td>
+</tr>
+<tr>
+<td>Quốc hiệu, tiêu đề</td>
+<td>Quốc hiệu in hoa 12–13 đậm; tiêu ngữ 13–14 đậm, có đường kẻ dài bằng tiêu ngữ</td>
+<td>&quot;ĐẢNG CỘNG SẢN VIỆT NAM&quot; 15, in hoa, đậm, canh phải, đường kẻ dài bằng tiêu đề</td>
+</tr>
+<tr>
+<td>Số, ký hiệu</td>
+<td>&quot;Số: 05/BC-PV01&quot;, cỡ 13; số dưới 10 thêm 0</td>
+<td>&quot;Số 05-BC/ĐU&quot; (không có dấu hai chấm), cỡ 14; số dưới 10 thêm 0</td>
+</tr>
+<tr>
+<td>Ngày tháng</td>
+<td>nghiêng 13–14; ngày dưới 10 và tháng 1, 2 thêm 0; dấu phẩy sau địa danh</td>
+<td>nghiêng 14; ngày dưới 10 và tháng dưới 3 thêm 0</td>
+</tr>
+<tr>
+<td>Tên loại, trích yếu</td>
+<td>tên loại 13–14 đậm, căn giữa; trích yếu 13–14 đậm, có đường kẻ dưới; V/v 12–13 đứng</td>
+<td>tên loại 15–16 đậm; trích yếu 14–15 đậm, dưới có &quot;-----&quot;; V/v 12 nghiêng</td>
+</tr>
+<tr>
+<td>Kính gửi</td>
+<td>13–14 đứng, có dấu hai chấm; nhiều nơi: mỗi dòng &quot;;&quot;, dòng cuối &quot;.&quot;</td>
+<td>14 nghiêng</td>
+</tr>
+<tr>
+<td>Nội dung</td>
+<td>13–14; căn đều; thụt 1–1,27 cm; cách đoạn ≥ 6pt; dòng 1–1,5; căn cứ in nghiêng, mỗi căn cứ &quot;;&quot; căn cứ cuối &quot;.&quot;; kết thúc &quot;./.&quot;</td>
+<td>14–15; căn đều; thụt ~10 mm; cách đoạn ≥ 6pt; dòng Exactly 18–22pt; kết thúc dấu chấm &quot;.&quot;</td>
+</tr>
+<tr>
+<td>Ký</td>
+<td>TM., KT., TL., TUQ., Q.; in hoa đậm 13–14; không ghi học hàm, học vị</td>
+<td>T/M, K/T, T/L, Q.; cỡ 14 đậm; không ghi học hàm, học vị, quân hàm</td>
+</tr>
+<tr>
+<td>Nơi nhận</td>
+<td>&quot;Nơi nhận:&quot; 12 đậm nghiêng; danh sách cỡ 11, mỗi dòng &quot;;&quot;; &quot;Lưu: VT, ….&quot;</td>
+<td>&quot;Nơi nhận:&quot; 14, có đường kẻ bên dưới; danh sách cỡ 12, mỗi dòng &quot;;&quot;, dòng cuối &quot;.&quot;</td>
+</tr>
+<tr>
+<td>Chú thích</td>
+<td>chữ đầu viết hoa, kết thúc dấu chấm, cùng phông, không gõ số mũ bằng tay</td>
+<td>như bên trái</td>
+</tr>
+</tbody></table>
+<p>Luật riêng của Phòng: không dùng gạch chân chữ (Underline) cho tên cơ quan, tiêu ngữ, tiêu đề; add-in thay bằng đường kẻ 0,5pt sát dưới dòng chữ.</p>
+<h2>5. Lưu ý theo phiên bản Word</h2>
+<ul>
+<li><strong>Microsoft 365 (bản cập nhật gần đây):</strong> sửa tự động được tất cả, kể cả giãn dòng &quot;Exactly&quot;, lề trang và chèn đường kẻ. Khi sửa định dạng, add-in ghi lại toàn văn bản đã sửa vào Word (một thao tác, Ctrl+Z để hoàn tác).</li>
+<li><strong>Đang bật Track Changes:</strong> add-in sửa định dạng từng đoạn để Word ghi vết bình thường, không ghi lại toàn văn bản.</li>
+<li><strong>Word 2016/2019:</strong> kiểm tra đầy đủ như nhau. Riêng giãn dòng &quot;Exactly&quot;, chèn đường kẻ, lề trang và lỗi chữ trong chú thích cuối trang thì add-in ghi rõ cần sửa tay ở đâu.</li>
+<li>Add-in cần mạng để Word tải giao diện (từ GitHub và thư viện Office của Microsoft). Văn bản không bị gửi đi.</li>
+</ul>
+</body></html>
